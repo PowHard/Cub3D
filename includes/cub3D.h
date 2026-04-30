@@ -78,9 +78,9 @@ typedef struct s_minimap
 
 typedef struct s_player
 {
-	double	pos_x; // Position of the player
+	double	pos_x;
 	double	pos_y;
-	double	dir_x; // Direction of the player
+	double	dir_x;
 	double	dir_y;
 }		t_player;
 
@@ -89,11 +89,11 @@ typedef struct s_ray
 	double	camera_x; // relative position of a column pixel on the screen
 	double	ray_dir_x; // constant variable. direction of the ray
 	double	ray_dir_y;
-	int		step_x; // constant variable. Direction of the square who need to go. 2 values => -1 and 1 (for left and right)
-	int		step_y; // 2 values -1 and 1 for (low and high)
-	double	plane_x; // x position of the plane (camera), plane is perpandicular to the direction of the payer
+	int		step_x;
+	int		step_y;
+	double	plane_x;
 	double	plane_y;
-	double	side_dist_x; // initialy distance (base on player position) of the ray must travel to the next vertical line of the square
+	double	side_dist_x;
 	double	side_dist_y;
 	double	delta_dist_x; // constant variable. distance (based between 2 vertical ligne of the square) between 2 square of the grid (map) in x side (allow to increment side_x)
 	double	delta_dist_y;

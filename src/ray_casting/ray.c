@@ -46,8 +46,8 @@ void	dda_algo(t_ray *ray, t_player *player, t_map *map, int x)
 	{
 		if (ray->side_dist_x < ray->side_dist_y)
 		{
-			ray->side_dist_x += ray->delta_dist_x; // move to x*square of delta_x
-			map->map_x += ray->step_x; // update of the curr ray in the grid
+			ray->side_dist_x += ray->delta_dist_x;
+			map->map_x += ray->step_x;
 			ray->side_wall = 0;
 		}
 		else
