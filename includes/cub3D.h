@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: livsauze <livsauze@student.42.fr>          +#+  +:+       +#+        */
+/*   By: estepere <estepere@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/05 22:38:29 by estepere          #+#    #+#             */
-/*   Updated: 2025/03/06 20:25:17 by livsauze         ###   ########.fr       */
+/*   Updated: 2025/03/06 21:55:31 by estepere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,8 +86,8 @@ typedef struct s_player
 
 typedef struct s_ray
 {
-	double	camera_x;
-	double	ray_dir_x;
+	double	camera_x; // relative position of a column pixel on the screen
+	double	ray_dir_x; // constant variable. direction of the ray
 	double	ray_dir_y;
 	int		step_x;
 	int		step_y;
@@ -95,11 +95,11 @@ typedef struct s_ray
 	double	plane_y;
 	double	side_dist_x;
 	double	side_dist_y;
-	double	delta_dist_x;
+	double	delta_dist_x; // constant variable. distance (based between 2 vertical ligne of the square) between 2 square of the grid (map) in x side (allow to increment side_x)
 	double	delta_dist_y;
 	int		hit_wall;
-	double	perp_w_d;
-	int		side_wall;
+	double	perp_w_d; // Distance of the perpendicular line of the camera plane (perp wall dist)
+	int		side_wall; // wall is in E/W for 0 (x side) and N/S for 1 (y side)
 	int		line_h;
 }				t_ray;
 
@@ -110,7 +110,7 @@ typedef struct s_map
 	int			map_width;
 	int			map_height;
 	int			color;
-	int			map_x;
+	int			map_x; // position of the current ray in the grid
 	int			map_y;
 	int			err;
 	int			fd;
